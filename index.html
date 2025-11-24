@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMI Calculator</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #574d55;
+            padding: 40px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            background: white;
+            width: 400px;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+
+        label {
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0 15px 0;
+            border-radius: 5px;
+            border: 1px solid #bbb;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #ff0040;
+            color: white;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-bottom: 15px;
+        }
+
+        button:hover {
+            background: #cc0088;
+        }
+
+        #result {
+            font-size: 18px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        #imgBox img {
+            width: 100%;
+            margin-top: 15px;
+            border-radius: 15px;
+        }
+
+        .precautions {
+            margin-top: 15px;
+            background: #1f3974;
+            padding: 12px;
+            border-radius: 8px;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>BMI Calculator</h1>
+
+        <label>Enter Weight (kg):</label>
+        <input type="number" id="wvalue" placeholder="e.g. 60">
+
+        <label>Enter Height (m):</label>
+        <input type="number" id="hvalue" placeholder="e.g. 1.70">
+
+        <button onclick="bmicalculator()">Calculate BMI</button>
+
+        <p id="result">Result: </p>
+
+        <div id="imgBox"></div>
+
+        <div class="precautions">
+            <h3>Precautions:</h3>
+            <ul id="precList"></ul>
+        </div>
+    </div>
+
+    <script>
+        function bmicalculator() {
+
+            let weight = document.getElementById("wvalue").value;
+            let height = document.getElementById("hvalue").value;
+
+            if (!weight || !height) {
+                alert("Please enter both weight and height");
+                return;
+            }
+
+            let bmi = weight / (height * height);
+            let status = "";
+            let img = "";
+            let precautions = [];
+
+            if (bmi < 18.5) {
+                status = "Underweight";
+                img = "Images/UnderWeight.png";
+                precautions = [
+                    "Increase calories",
+                    "Eat more often",
+                    "Add protein foods",
+                    "Do strength training",
+                    "Don't skip meals"
+                ];
+            } 
+            else if (bmi < 24.9) {
+                status = "Normal Weight";
+                img = "Images/NormalWeight.jpeg";
+                precautions = [
+                    "Maintain balanced diet",
+                    "Exercise daily",
+                    "Drink enough water",
+                    "Sleep 8 hours",
+                    "Limit junk foods"
+                ];
+            } 
+            else if (bmi < 29.9) {
+                status = "Overweight";
+                img = "Images/OverWeight.jpeg";
+                precautions = [
+                    "Reduce junk food",
+                    "Walk 30 minutes daily",
+                    "Increase vegetables",
+                    "Avoid late-night eating",
+                    "Track your calories"
+                ];
+            } 
+            else {
+                status = "Obese";
+                img = "Images/Obase.jpeg";
+                precautions = [
+                    "Consult a doctor",
+                    "Follow diet plan",
+                    "Avoid oily foods",
+                    "Exercise regularly",
+                    "Sleep properly"
+                ];
+            }
+
+            document.getElementById("result").innerHTML =
+                `Result: BMI = ${bmi.toFixed(2)} (${status})`;
+
+            document.getElementById("imgBox").innerHTML =
+                `<img src="${img}" alt="${status}">`;
+
+            let list = document.getElementById("precList");
+            list.innerHTML = "";
+            precautions.forEach(p => {
+                list.innerHTML += `<li>${p}</li>`;
+            });
+        }
+    </script>
+
+</body>
+</html>
